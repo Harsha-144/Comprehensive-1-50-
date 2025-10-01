@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive(1-50)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .question-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .submit-btn:hover {
+      background: #1e7e34;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Comprehensive(1-50)</h1>
+    <div id="quiz"></div>
+    <button class="submit-btn" onclick="checkAll()">Submit Answers</button>
+    <div id="summary" class="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+  {
+    "qNo": 1,
+    "q": "If X → Y and YZ → W then XZ → W is",
+    "options": [
+      "Composition Rule",
+      "Reflexivity Rule",
+      "Union Rule",
+      "Pseudo transitive Rule"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 2,
+    "q": "What is the difference between supervised and unsupervised learning?",
+    "options": [
+      "Supervised learning requires labeled data while unsupervised learning does not.",
+      "Unsupervised learning requires labeled data while supervised learning does not.",
+      "Supervised learning does not require data while unsupervised learning does.",
+      "There is no difference between supervised and unsupervised learning."
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 3,
+    "q": "Which of the following is an example of a dimensionality reduction technique?",
+    "options": [
+      "Principal component analysis (PCA)",
+      "Support vector machine (SVM)",
+      "K-nearest neighbors (KNN)",
+      "AdaBoost"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 4,
+    "q": "Which of the following is an example of a clustering algorithm?",
+    "options": [
+      "Decision tree",
+      "Random forest",
+      "K-means",
+      "Gradient descent"
+    ],
+    "answer": 2
+  },
+{
+  "qNo": 5,
+  "q": "You are predicting whether an email is spam or not. Based on the features, you obtained an estimated probability to be 0.75. What’s the meaning of this estimated probability? there is 25% chance that the email will be spam  there is 75% chance that the email will be spam there is 75% chance that the email will not be spam there is 25% chance that the email will not be spam",
+  "options": [
+    "B and D",
+    "A and B",
+    "C and D",
+    "A and D"
+  ],
+  "answer": 0
+},
+
+  {
+    "qNo": 6,
+    "q": "What are the advantages of Classification and Regression Trees (CART)?",
+    "options": [
+      "Decision trees require relatively less effort from users for data preparation",
+      "Nonlinear relationships between parameters do not affect tree performance",
+      "Both decision trees require relatively less effort from users for data preparation and nonlinear relationships between parameters do not affect tree performance",
+      "None of these"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 7,
+    "q": "What are the advantages of Classification and Regression Trees (CART)?",
+    "options": [
+      "Decision trees implicitly perform variable screening or feature selection",
+      "Can handle both numerical and categorical data",
+      "Can handle multi-output problems",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 8,
+    "q": "What are the disadvantages of Classification and Regression Trees (CART)?",
+    "options": [
+      "Decision trees can be unstable because small variations in the data might result in a completely different tree being generated",
+      "Decision trees require relatively less effort from users for data preparation",
+      "Nonlinear relationships between parameters do not affect tree performance",
+      "Decision trees implicitly perform variable screening or feature selection"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 9,
+    "q": "Decision tree learners may create biased trees if some classes dominate. What’s the solution of it?",
+    "options": [
+      "balance the dataset prior to fitting",
+      "imbalance the dataset prior to fitting",
+      "balance the dataset after fitting",
+      "No solution possible"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 10,
+    "q": "What is the maximum depth in a decision tree?",
+    "options": [
+      "the length of the longest path from a root to a leaf",
+      "the length of the shortest path from a root to a leaf",
+      "the length of the longest path from a root to a sub-node",
+      "None of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 11,
+    "q": "Decision tree can be used for ______.",
+    "options": [
+      "classification",
+      "regression",
+      "Both classification and regression",
+      "None of these"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 12,
+    "q": "Decision tree is a ______ algorithm.",
+    "options": [
+      "supervised learning",
+      "unsupervised learning",
+      "Both supervised learning and unsupervised learning",
+      "None of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 13,
+    "q": "In which of the following cases will K-means clustering fail to give good results?",
+    "options": [
+      "Data points with outliers",
+      "Data points with different densities",
+      "Data points with nonconvex shapes",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 14,
+    "q": "Suppose, your target variable is the price of a house using Decision Tree. What type of tree do you need to predict the target variable?",
+    "options": [
+      "classification tree",
+      "regression tree",
+      "clustering tree",
+      "dimensionality reduction tree"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 15,
+    "q": "Suppose, your target variable is whether a passenger will survived or not using Decision Tree. What type of tree do you need to predict the target variable?",
+    "options": [
+      "classification tree",
+      "regression tree",
+      "clustering tree",
+      "dimensionality reduction tree"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 16,
+    "q": "In SVM, if the number of input features is 3, then the hyperplane is a _____",
+    "options": [
+      "line",
+      "circle",
+      "plane",
+      "None of these"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 17,
+    "q": "In SVM, the dimension of the hyperplane depends upon which one?",
+    "options": [
+      "the number of features",
+      "the number of samples",
+      "the number of target variables",
+      "All of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 18,
+    "q": "In SVM, we are looking to maximize the margin between the data points and the hyperplane. The loss function that helps maximize the margin is called ______",
+    "options": [
+      "hinge loss",
+      "categorical cross-entropy loss",
+      "binary cross-entropy loss",
+      "None of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 19,
+    "q": "In SVM, what is a hyperplane?",
+    "options": [
+      "decision boundaries",
+      "data points",
+      "features",
+      "None of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 20,
+    "q": "What’s the objective of the support vector machine algorithm?",
+    "options": [
+      "to find an optimal hyperplane in an N-dimensional space that distinctly classifies the data points where N is the number of features",
+      "to find an optimal hyperplane in an N-dimensional space that distinctly classifies the data points where N is the number of samples",
+      "to find an optimal hyperplane in an N-dimensional space that distinctly classifies the data points where N is the number of target variables",
+      "None of these"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 21,
+    "q": "In which Strategy of data reduction redundant attributes are detected.",
+    "options": [
+      "Data cube aggregation",
+      "Numerosity reduction",
+      "Data compression",
+      "Dimension reduction"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 22,
+    "q": "Fraud Detection, Image Classification, Diagnostic, and Customer Retention are applications in which of the following",
+    "options": [
+      "Unsupervised Learning: Regression",
+      "Supervised Learning: Classification",
+      "Unsupervised Learning: Clustering",
+      "Reinforcement Learning"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 23,
+    "q": "Suppose you are using RBF kernel in SVM with high Gamma value. What does this signify?",
+    "options": [
+      "The model would consider even far away points from hyperplane for modelling",
+      "The model would consider only the points close to the hyperplane for modelling",
+      "The model would not be affected by distance of points from hyperplane for modelling",
+      "None of the above"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 24,
+    "q": "What is the shape of dendrites like?",
+    "options": [
+      "Oval",
+      "Round",
+      "Tree",
+      "Rectangular"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 25,
+    "q": "Which of the following is not a type of supervised learning?",
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "None of the above"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 26,
+    "q": "Which of the following is true about regularized linear regression model?",
+    "options": [
+      "Increase in regularization parameter (lambda) will make the model to underfit the data and the validation error will go up",
+      "Decrease in regularization parameter (lambda) will make the model to overfit the data and the training error go up",
+      "Increase in regularization parameter (lambda) will make the model to underfit the data and the training error go down",
+      "All of these are true"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 27,
+    "q": "Logistic Regression is a Machine Learning algorithm that is used to predict the probability of a ___?",
+    "options": [
+      "categorical independent variable",
+      "categorical dependent variable",
+      "numerical dependent variable",
+      "numerical independent variable"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 28,
+    "q": "HTML5 features, include native audio and video support without the need for.",
+    "options": [
+      "Flash",
+      "Canvas",
+      "SVG",
+      "Applet"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 29,
+    "q": "What does the status code – 404 indicate",
+    "options": [
+      "The server cannot find the requested resource.",
+      "The client cannot find the requested resource",
+      "The server-client connection was not established",
+      "If it is an unauthenticated request"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 30,
+    "q": "Cross-Site Scripting (XSS) is a",
+    "options": [
+      "Cross domain scripting language",
+      "Client side scripting language",
+      "A type of web application vulnerability",
+      "Cross platform scripting language"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 31,
+    "q": "The _______ attribute fires when a page has started printing.",
+    "options": [
+      "onafterprint",
+      "onprint",
+      "printafter",
+      "onbeforeprint"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 32,
+    "q": "What does the attribute named multiple in the input type email represents",
+    "options": [
+      "Allowing multiple email ID",
+      "Restricting multiple email ID",
+      "Providing auto complete option",
+      "Giving multiple access permission"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 33,
+    "q": "Which request method is used to modify or replace the current data with the requested data? For example, changing the password on a website.",
+    "options": [
+      "TRACE",
+      "DELETE",
+      "GET",
+      "PUT"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 34,
+    "q": "With TCP the default port, for an HTTP server on a computer is ______",
+    "options": [
+      "port 50",
+      "port 80",
+      "port 40",
+      "port 100"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 35,
+    "q": "Which element works as a sidebar?",
+    "options": [
+      "header",
+      "footer",
+      "nav",
+      "aside"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 36,
+    "q": "The additional details that the user can view or hide on demand is specified by",
+    "options": [
+      "<details>",
+      "<summary>",
+      "<main>",
+      "<aside>"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 37,
+    "q": "______ attribute indicate that the form shouldn’t be validated when submitted.",
+    "options": [
+      "formnovalidate",
+      "skipvalidate",
+      "removevalidate",
+      "Nevervalidate"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 38,
+    "q": "_____________is the replacement for cookies in HTML5.",
+    "options": [
+      "Java scripts",
+      "Web beacons",
+      "Local Storage",
+      "sessions"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 39,
+    "q": "Which among the following tags define a caption for a <fieldset> element?",
+    "options": [
+      "<select>",
+      "<label>",
+      "<legend>",
+      "<textarea>"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 40,
+    "q": "_______ event was triggered when the media start playing",
+    "options": [
+      "playon",
+      "onplay",
+      "startmedia",
+      "onmedia"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 41,
+    "q": "Adding _____ attribute to an input automatically focuses that field when the page is rendered.",
+    "options": [
+      "autofocus",
+      "firstfocus",
+      "getfocus",
+      "Myfocus"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 42,
+    "q": "___________ is a weakness that can be exploited by attackers.",
+    "options": [
+      "System with malware protection",
+      "System with firewall",
+      "System with vulnerabilities",
+      "System with a strong password"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 43,
+    "q": "An article element contains",
+    "options": [
+      "Text or embedded content",
+      "Image",
+      "Audio",
+      "Gif"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 44,
+    "q": "Which of the following is not a web server?",
+    "options": [
+      "Apache tomcat",
+      "BlueGriffon",
+      "Jetty",
+      "Tornado"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 45,
+    "q": "Which of the following is used to read a HTML page and render it?",
+    "options": [
+      "Web browser",
+      "Web server",
+      "Web matrix",
+      "Web network"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 46,
+    "q": "___________is not a HTML5 tag.",
+    "options": [
+      "<source>",
+      "<video>",
+      "<slider>",
+      "<section>"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 47,
+    "q": "_____ is a horizontal bar chart showing work completed in a certain period of time with respect to the time allocated for that particular task.",
+    "options": [
+      "Box plot",
+      "Histogram",
+      "Gantt Chart",
+      "3D plot"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 48,
+    "q": "__________ among these is an example of categorical data?",
+    "options": [
+      "Gender",
+      "Today's stock market exchange index",
+      "Your weight",
+      "Your aadhaar number"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 49,
+    "q": "A diverging colormap has _______ hue value(s) at the end point.",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 50,
+    "q": "Categorical colormaps are also known as ________ colormap.",
+    "options": [
+      "Quantitative",
+      "Qualitative",
+      "Reflexive",
+      "Reflective"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 51,
+    "q": "Circle segments are helpful for viewing ________ data.",
+    "options": [
+      "One dimensional",
+      "Two dimensional",
+      "Multi dimensional",
+      "Mixed mode"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 52,
+    "q": "Closure occurs when an object is ________.",
+    "options": [
+      "Complete",
+      "Incomplete",
+      "Distorted",
+      "Distributed"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 53,
+    "q": "Color is best understood in terms of luminance, _________, and saturation.",
+    "options": [
+      "Brightness",
+      "Hue",
+      "Histogram",
+      "Intensity"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 54,
+    "q": "Designer may use the law of _______ to create a shape of an island and its reflection on the sea.",
+    "options": [
+      "Proximity",
+      "Similarity",
+      "Continuity",
+      "Transitivity"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 55,
+    "q": "Finding all the possible paths from one node to another is an example of _______ task.",
+    "options": [
+      "Topological",
+      "Sequential",
+      "Interpolation",
+      "Informal"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 56,
+    "q": "For visualization design, the technique driven approach is ____________.",
+    "options": [
+      "Bottom-up",
+      "Top-down",
+      "Linear",
+      "Cascading"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 57,
+    "q": "For a choropleth map, a choice of _______ bins is good.",
+    "options": [
+      "2-4",
+      "4-6",
+      "6-8",
+      "5-7"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 58,
+    "q": "'Gender', 'eye color' are examples of _________ data.",
+    "options": [
+      "Categorical",
+      "Ordinal",
+      "Quantitative",
+      "Qualitative"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 59,
+    "q": "Greenland appears to be bigger than Africa in which type of projection?",
+    "options": [
+      "Conformal",
+      "Area preserving",
+      "Shadow",
+      "Gray"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 60,
+    "q": "In node-link diagram, which type of nodes are perceived as tightly grouped?",
+    "options": [
+      "Node with direct single link",
+      "Node with multiple links",
+      "Isolated nodes",
+      "Clustered node"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 61,
+    "q": "In HSL system, the __________ axis is the amount of white mixed with that pure color.",
+    "options": [
+      "Hue",
+      "Saturation",
+      "Colour",
+      "Light"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 62,
+    "q": "KDD process is useless if the results are not ___________.",
+    "options": [
+      "Understandable",
+      "Colourful",
+      "Plottable",
+      "Reproducible"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 63,
+    "q": "Luminance and saturation are _________ channels.",
+    "options": [
+      "Amplitude",
+      "Magnitude",
+      "Cardinality",
+      "Identity"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 64,
+    "q": "The goal of task abstraction is to transform user task from a domain specific language into a ____ level concise representation.",
+    "options": [
+      "High",
+      "Low",
+      "Mid",
+      "Min"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 65,
+    "q": "The length characteristic of which among these visual variable is theoretically infinite?",
+    "options": [
+      "Texture",
+      "Shape",
+      "Color",
+      "Size"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 66,
+    "q": "The number of unique values for an attribute is known as ________.",
+    "options": [
+      "Group value",
+      "Cardinality",
+      "Entropy",
+      "Information gain"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 67,
+    "q": "The red, blue, and green axes of the RGB color space are ________ useful as separable channels.",
+    "options": [
+      "Not",
+      "Highly",
+      "Occasionally",
+      "Always"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 68,
+    "q": "What will be the output for the following: x <- c(1,2,NA,3) mean(x)",
+    "options": [
+      "1.5",
+      "NA",
+      "Undefined",
+      "Error"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 69,
+    "q": "When similarity occurs, an object can be emphasized if it is dissimilar to the others. This is called ____________.",
+    "options": [
+      "Abnormality",
+      "Anomaly",
+      "Synonyms",
+      "Wrong view"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 70,
+    "q": "Which among these is a better example of clustering?",
+    "options": [
+      "Dendogram",
+      "Decision tree",
+      "Circle segment",
+      "Decision tables"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 71,
+    "q": "Which among these is example of sequential type attribute?",
+    "options": [
+      "Temperature",
+      "Altitude",
+      "Month",
+      "Age"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 72,
+    "q": "Which among these is not among the main Gestalt laws?",
+    "options": [
+      "Law of proximity",
+      "Law of similarity",
+      "Law of transitivity",
+      "Law of continuity"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 73,
+    "q": "Which among these will return the modulus division between A and B?",
+    "options": [
+      "A%%B",
+      "A%B",
+      "A~B",
+      "A/B"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 74,
+    "q": "Which forecasting method is used when situation is stable and historical data exist?",
+    "options": [
+      "Quantitative",
+      "Qualitative",
+      "Distributive",
+      "Descriptive"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 75,
+    "q": "Which forecasting method is used when situation is vague and little data exist?",
+    "options": [
+      "Quantitative",
+      "Qualitative",
+      "Descriptive",
+      "Distributive"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 76,
+    "q": "Which marks are effective in showing complete information on hierarchical data?",
+    "options": [
+      "Cliques",
+      "Containments",
+      "Multiple colors",
+      "Multiple shapes"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 77,
+    "q": "Which of these commands will run a simple linear regression of miles per gallon on car weight using the dataframe mtcars. Results are sent to the screen. Nothing is saved.",
+    "options": [
+      "lm(mpg~wt, data=mtcars)",
+      "lm(mpg~wt, mtcars)",
+      "lm(mpg~wt, df)",
+      "ls(mpg~wt, df)"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 78,
+    "q": "While representing time series data, it is advisable not to use more than _____ variables on a line graph.",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Six"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 79,
+    "q": "LRU stands for",
+    "options": [
+      "Low Rate Usage",
+      "Least Rate Usage",
+      "Least Recently Used",
+      "Low Required Usage"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 80,
+    "q": "The technique that removes unimportant nodes of a decision tree is called ____",
+    "options": [
+      "Pruning",
+      "Clustering",
+      "Classifying",
+      "Optimizing"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 81,
+    "q": "Statement 1: Private Cloud may exist only on-premises. Statement 2: Private Cloud can be managed by a third party",
+    "options": [
+      "Statement 1 is true",
+      "Both the statements are true",
+      "Statement 2 is true",
+      "Both the statements are false"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 82,
+    "q": "_____ removes the affixes of a word and returns the base form.",
+    "options": [
+      "Wording",
+      "Affixing",
+      "Infixing",
+      "Stemming"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 83,
+    "q": "Giving numerical representation for various target classes of dependent variables is called ___",
+    "options": [
+      "Cross-Entropy",
+      "One-Hot Encoding",
+      "Multinominal Regression",
+      "Parameter Optimization"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 84,
+    "q": "Part-of-Speech Tagging is a ____ problem.",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Sequence Labelling",
+      "Prediction"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 85,
+    "q": "When the sentences in a text are reinterpreted based on the given context using real world knowledge, it is called ____",
+    "options": [
+      "Syntax Analysis",
+      "Semantic Analysis",
+      "Pragmatic Analysis",
+      "Vector Analysis"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 86,
+    "q": "Data cleaning and data quality is the important property for most of the algorithm proper working. State True or False.",
+    "options": [
+      "True",
+      "False",
+      "both option a,b",
+      "Null"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 87,
+    "q": "ROC – Receiver Operator Characteristic is plotted between ____",
+    "options": [
+      "True Positive Rate and False Positive Rate",
+      "True Negative Rate and False Negative Rate",
+      "True Positive Rate and False Negative Rate",
+      "True Negative Rate and False Positive Rate"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 88,
+    "q": "Text Data is converted into a collection of tokens by ___ after which Part of Speech Tagging is performed.",
+    "options": [
+      "Tokenization",
+      "Stemming",
+      "Verbs",
+      "Nouns"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 89,
+    "q": "Which of the following is also called as the Sensitivity of a Model?",
+    "options": [
+      "Precision",
+      "Recall",
+      "F1 Score",
+      "Specificity"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 90,
+    "q": "Which of the following Natural Toolkit allows text preprocessing on Indian Languages?",
+    "options": [
+      "NLTK",
+      "INDIC",
+      "Spacy",
+      "TextBlob"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 91,
+    "q": "Which tool is best suited for mathematical operations in Data Analysis?",
+    "options": [
+      "LibreOffice",
+      "SQL",
+      "MS Word"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 92,
+    "q": "The case when the actual and predicted values are same is ____",
+    "options": [
+      "True Negative",
+      "False Positive",
+      "Neutral Negative",
+      "False Negative"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 93,
+    "q": "__________ do not encrypt an entire block per iteration.",
+    "options": [
+      "Feistel networks",
+      "Rijndael networks",
+      "Feister networks",
+      "Both (a) and (b)"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 94,
+    "q": "Ensuring isolation property is the responsibility of the",
+    "options": [
+      "Recovery-management component of the DBMS",
+      "Concurrency-control component of the DBMS",
+      "Transaction-management component of the DBMS",
+      "Buffer management component in DBMS"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 95,
+    "q": "________ are the machine learning algorithms that can be used with unlabelled data.",
+    "options": [
+      "Regression algorithms",
+      "Clustering algorithms",
+      "Instance Based algorithms",
+      "Classification algorithms"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 96,
+    "q": "__________ are applied throughout the software process.",
+    "options": [
+      "Framework activities",
+      "Umbrella activities",
+      "Planning activities",
+      "Construction activities"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 97,
+    "q": "A threat action that interrupts delivery of system services by hindering system operation is known as ____________.",
+    "options": [
+      "Masquerade",
+      "Falsification",
+      "Repudiation",
+      "Obstruction"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 98,
+    "q": "An interface that provides I/O transfer of data directly to and from the memory unit and peripheral is termed a",
+    "options": [
+      "DDA",
+      "Serial interface",
+      "BR",
+      "DMA"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 99,
+    "q": "BFS on a rooted tree is equivalent to",
+    "options": [
+      "inorder traversal",
+      "level order traversal",
+      "postorder traversal",
+      "preorder traversal"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 100,
+    "q": "During a write operation if the required block is not present in the cache then ______ occurs.",
+    "options": [
+      "Write Miss",
+      "Write latency",
+      "Write hit",
+      "Write delay"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 101,
+    "q": "Finite automata --------------- memory",
+    "options": [
+      "No auxiliary memory",
+      "Finite",
+      "Infinite",
+      "none"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 102,
+    "q": "Identify the correct statement(s) is/are with respect to EDA i) focuses on more narrowly on checking assumptions required for model fitting ii) Used in hypothesis testing iii) Non-robust understanding of the data iv) Non-scientific approach to get the story of the data",
+    "options": [
+      "ii) and iii)",
+      "i) and ii)",
+      "i) and iii)",
+      "ii) and iv)"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 103,
+    "q": "Identify the incorrect statement(s) is/are with respect to Function names i) Function names have no initial capital letters ii) Function names have no dots iii) Function names have initial small letters iv) Function names have no underscores",
+    "options": [
+      "ii), iii), iv)",
+      "i), ii)",
+      "ii), iii)",
+      "iii), iv)"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 104,
+    "q": "Identify the incorrect statement(s) is/are with respect to real-world data i) Real world data is clean ii) Real world data is incomplete iii) Having missing attribute values iv) containing no errors or outliers",
+    "options": [
+      "i) and iii)",
+      "ii) and iii)",
+      "i) and ii)",
+      "i) and iv)"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 105,
+    "q": "If a queue is implemented using linked list by keeping track of a front pointer and a rear pointer, which of these pointers will change during an insertion into a non-empty queue?",
+    "options": [
+      "Only rear pointer changes",
+      "Neither of the pointers change",
+      "Only front pointer changes",
+      "Both of the pointers change"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 106,
+    "q": "If the running time of algorithm A is Θ(g(n)), then (I) The worst-case running time of A is O(g(n)) (II) The best case running time of A is Ω(g(n)) Pick the correct choice",
+    "options": [
+      "Only I is true",
+      "Only II is true",
+      "both I and II are true",
+      "Both I and II are false"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 107,
+    "q": "In Advanced Encryption Standard, _________ arithmetic is used in the Substitution-Box.",
+    "options": [
+      "Poisson",
+      "Galois field",
+      "Regular",
+      "Normal"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 108,
+    "q": "In SQL the statement select * from R, S is equivalent to",
+    "options": [
+      "Select * from R natural join S",
+      "Select * from R cross join S",
+      "Select * from R union join S",
+      "Select * from R inner join S"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 109,
+    "q": "Let a, b ∈ R and b > 0. The value of (n + a)^b is",
+    "options": [
+      "Θ(b^n)",
+      "Θ(n^b)",
+      "Θ(nb)",
+      "Θ(n + b)"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 110,
+    "q": "Object based data models are used in describing the abstraction at",
+    "options": [
+      "Physical level",
+      "Both conceptual and view level",
+      "Both Physical and conceptual level",
+      "All the 3 Levels (Physical, Conceptual and View)"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 111,
+    "q": "Suppose that a bus has 16 data lines and requires 4 cycles of 250 ns each to transfer data. The bandwidth of this bus would be 2 Megabytes/sec. If the cycle time of the bus was reduced to 125 ns and the number of cycles required for transfer stayed the same what would the bandwidth of the bus?",
+    "options": [
+      "1 Megabyte/sec",
+      "4 Megabytes/sec",
+      "8 Megabytes/sec",
+      "2 Megabytes/sec"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 112,
+    "q": "The relation scheme student performance (name, courseNo, rollNo, grade) has the following functional dependencies: name, courseNo --> grade, rollNo, courseNo --> grade, name --> rollNo, rollNo --> name. The highest normal form of this relation scheme is:",
+    "options": [
+      "2 NF",
+      "3 NF",
+      "BCNF",
+      "4 NF"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 113,
+    "q": "The solution of the recurrence T(n) = T(n − 1) + log n is",
+    "options": [
+      "O(n)",
+      "O(n^2 log n)",
+      "O(n log n)",
+      "O(log n)"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 114,
+    "q": "What is the function used in R to create a simple linear regressor?",
+    "options": [
+      "lm() function",
+      "lr() function",
+      "slr() function",
+      "slm() function"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 115,
+    "q": "Which map are extremely popular and the most common thematic map in use today?",
+    "options": [
+      "Flow map",
+      "Choropleth map",
+      "Cartogram",
+      "Heat map"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 116,
+    "q": "Which of the following data structures is most efficient in terms of both space and time to reverse a string of characters?",
+    "options": [
+      "queue",
+      "array",
+      "linked list",
+      "stack"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 117,
+    "q": "Which of the following operations is performed more efficiently by doubly linked list than by a singly linked list?",
+    "options": [
+      "Searching an unsorted list for a given item",
+      "Inserting a node after the node with a given location",
+      "Traversing the list to process each node",
+      "Deleting a node whose location is given"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 118,
+    "q": "Which of the following search uses the problem-specific knowledge outside the definition of the problem?",
+    "options": [
+      "Informed search",
+      "Depth-first search",
+      "Breadth-first search",
+      "Uninformed search"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 119,
+    "q": "(a+b)(cd)*(a+b) denotes the following set",
+    "options": [
+      "{a(cd)^nb|n>=1}",
+      "{a(cd)^n>=1}U{b(cd)^n|n>=1}",
+      "{a(cd)^na|n>=0}U{a(cd)^nb|n>=0}U{b(cd)^na|n>=0}U{b(cd)^nb|n>=0}",
+      "{ac^nd^nb|n>=1}"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 120,
+    "q": "Match the following. List-I List-II P. Regular expression 1. Lexical analysis Q. Pushdown automata 2. Code generation R. Dataflow analysis 3. Syntax analysis S. Register allocation 4. Code optimization",
+    "options": [
+      "P-4, Q-1, R-2, S-3",
+      "P-1, Q-3, R-4, S-2",
+      "P-3, Q-4, R-1, S-2",
+      "P-2, Q-1, R-4, S-3"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 121,
+    "q": "Relations that are generated from the ER model will always be in",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "4NF"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 122,
+    "q": "Which one of the following is not mandatory in a symmetric key cryptosystem?",
+    "options": [
+      "Plain text",
+      "Cipher text",
+      "Secret key",
+      "Session key"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 123,
+    "q": "In Data Encryption Standard, the encryption algorithm generates 16 different ____ subkeys, one for each of the 16 encryption rounds",
+    "options": [
+      "16-bit",
+      "24-bit",
+      "32-bit",
+      "48-bit"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 124,
+    "q": "Match the following where ‘n’ is the number of elements in the list. 1. Sorting 2. Binary search 3. Linear search 4. Search in a hash table",
+    "options": [
+      "1-b, 2-c, 3-a, 4-d",
+      "1-c, 2-b, 3-a, 4-d",
+      "1-b, 2-c, 3-d, 4-a",
+      "1-a, 2-c, 3-b, 4-d"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 125,
+    "q": "What is the output of the following recursive function when cal(2,4) is called? int func(int x, int y) { if (y==2) return 1; else return x * func(x,y-1); }",
+    "options": [
+      "Output is 6",
+      "Output is 4",
+      "Output is 2",
+      "Output is 5"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 126,
+    "q": "Find the time complexity of the code segment below. function daa(A, n, T) ... (binary search)",
+    "options": [
+      "O(n)",
+      "O(n!)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 127,
+    "q": "Given the following three points in 2D-space, find the orientation of P3 P5 with P4",
+    "options": [
+      "Clockwise",
+      "Counter Clockwise",
+      "Collinear",
+      "Cannot be determined"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 128,
+    "q": "Identify the relationship between P and NP complexity classes of algorithms.",
+    "options": [
+      "P and NP are disjoint",
+      "P is a subset of NP",
+      "NP is a subset of P",
+      "P and NP are equal"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 129,
+    "q": "In the network flow graph, the flow edges are marked in red. Identify the path from the list below which is a valid augmenting path when “Ford Fulkerson algorithm for finding max flow” is applied.",
+    "options": [
+      "s-A-t",
+      "s-B-t",
+      "s-B-A-t",
+      "s-B-A-B-t"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 130,
+    "q": "Match the following with respect to a network flow graph. 1. Flow conservation constraint 2. Capacity constraint 3. s-t cut 4. Augmenting path",
+    "options": [
+      "1-c, 2-b, 3-a, 4-d",
+      "1-b, 2-d, 3-a, 4-c",
+      "1-b, 2-d, 3-c, 4-a",
+      "1-a, 2-b, 3-d, 4-c"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 131,
+    "q": "Match the following. 1.Divide and conquer 2. Dynamic programming 3. Backtracking 4. Branch and bound",
+    "options": [
+      "1-d, 2-c, 3-a, 4-b",
+      "1-d, 2-a, 3-b, 4-c",
+      "1-a, 2-d, 3-c, 4-b",
+      "1-d, 2-a, 3-c, 4-b"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 132,
+    "q": "Pick out one from below that does not come under complexity class “NP”",
+    "options": [
+      "O(nn)",
+      "O(n!)",
+      "O(n^3)",
+      "O(2^n)"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 133,
+    "q": "Pick out one from below that does not come under complexity class “P”.",
+    "options": [
+      "O(n log n)",
+      "O(n^3)",
+      "O(n^3 log n)",
+      "O(2^n)"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 134,
+    "q": "Pick out the algorithm whose time complexity is not O(n^3)",
+    "options": [
+      "Matrix multiplication",
+      "Floyd’s algorithm",
+      "Warshall's algorithm",
+      "Matrix Addition"
+    ],
+    "answer": 3
+  },
+
+
+
+  ];
+
+
+    const quizDiv = document.getElementById("quiz");
+
+    // Render questions
+    questions.forEach((qObj, index) => {
+      const qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      const qText = document.createElement("h3");
+      qText.innerText = `${index + 1}. ${qObj.q}`;
+      qBox.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      qObj.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${index}`;
+        input.value = i;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt));
+        optionsDiv.appendChild(label);
+      });
+
+      const resultDiv = document.createElement("div");
+      resultDiv.className = "result";
+      resultDiv.id = `result${index}`;
+
+      qBox.appendChild(optionsDiv);
+      qBox.appendChild(resultDiv);
+      quizDiv.appendChild(qBox);
+    });
+
+    // Check all answers at once
+    function checkAll() {
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((qObj, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const resultDiv = document.getElementById(`result${index}`);
+        if (!selected) {
+          resultDiv.innerHTML = "Not Attempted!";
+          resultDiv.className = "result wrong";
+          wrong++;
+          return;
+        }
+        if (parseInt(selected.value) === qObj.answer) {
+          resultDiv.innerHTML = "✅ Correct";
+          resultDiv.className = "result correct";
+          correct++;
+        } else {
+          resultDiv.innerHTML = "❌ Wrong (Correct Answer: " + qObj.options[qObj.answer] + ")";
+          resultDiv.className = "result wrong";
+          wrong++;
+        }
+      });
+
+      document.getElementById("summary").innerHTML = 
+        `You got ${correct} correct and ${wrong} wrong out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
